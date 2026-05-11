@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Song Recommender</title>
+    <style>
+        body {
+            background-color: #fcefee; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 50px;
+            color: #444;
+        }
+
+        h2, h3 {
+            color: #4a4e69;
+            font-weight: bold;
+        }
+
+        form {
+            margin: 20px auto;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+            border: 2px solid #a0c4ff; 
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: #e0f7fa; 
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #caffbf; 
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        button:hover {
+            background-color: #b9fbc0; 
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: #ffd6a5; 
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 12px;
+            max-width: 500px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .not-found {
+            color: #e63946;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>🎵 Spotify Song Recommender 🎵</h2>
+
+    <form method="post">
+        <input type="text" name="song" placeholder="Enter a song name" required>
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if song_name %}
+        <h3>Recommendations for: "{{ song_name }}"</h3>
+        <ul>
+            {% for rec in recommendations %}
+                {% if rec is string %}
+                    <li class="not-found">{{ rec }}</li>
+                {% else %}
+                    <li>{{ rec[0] }} <br><small>by {{ rec[1] }}</small></li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
+
